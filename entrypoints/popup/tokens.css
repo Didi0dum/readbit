@@ -1,0 +1,56 @@
+:root {
+  /* The four colours */
+  --rt-paper: #FAF3F0;
+  --rt-ink: #2E2433;
+  --rt-main: #D98BA3;
+  --rt-accent: #F2B880;
+
+  /* UI colours — light theme */
+  --rt-ui-bg: var(--rt-paper);
+  --rt-ui-fg: var(--rt-ink);
+  --rt-ui-muted: rgba(46, 36, 51, 0.72);
+  --rt-ui-line: rgba(46, 36, 51, 0.16);
+  --rt-ui-track: rgba(46, 36, 51, 0.10);
+  --rt-ui-field: rgba(46, 36, 51, 0.04);
+
+  --rt-on-main: var(--rt-ink);
+  --rt-on-accent: var(--rt-ink);
+
+  /* Type */
+  --rt-font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rt-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --rt-text-xs: 12.5px;
+  --rt-text-sm: 13.5px;
+  --rt-text-md: 15px;
+  --rt-text-lg: 17px;
+  --rt-text-xl: 22px;
+  --rt-text-hero: 52px;
+  --rt-weight-regular: 400;
+  --rt-weight-bold: 800;
+  --rt-weight-black: 900;
+
+  /* Shape and space */
+  --rt-popup-width: 340px;
+  --rt-pad-x: 20px;
+  --rt-pad-y: 18px;
+  --rt-gap: 14px;
+  --rt-radius-sm: 8px;
+  --rt-radius: 12px;
+  --rt-radius-lg: 14px;
+  --rt-border: 2px;
+  --rt-control-h: 46px;
+  --rt-input-h: 48px;
+  --rt-icon-btn: 40px;
+  --rt-bunny-size: 136px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rt-ui-bg: var(--rt-ink);
+    --rt-ui-fg: var(--rt-paper);
+    --rt-ui-muted: rgba(250, 243, 240, 0.74);
+    --rt-ui-line: rgba(250, 243, 240, 0.20);
+    --rt-ui-track: rgba(250, 243, 240, 0.16);
+    --rt-ui-field: rgba(250, 243, 240, 0.06);
+  }
+}

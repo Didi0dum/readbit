@@ -1,10 +1,140 @@
-/* Nunito from npm: Vite copies the font files into the build, so the popup
-   never loads anything from the network. Latin only — the UI is English. */
 @import '@fontsource/nunito/latin-400.css';
 @import '@fontsource/nunito/latin-700.css';
 @import '@fontsource/nunito/latin-800.css';
 @import '@fontsource/nunito/latin-900.css';
+@import './tokens.css';
 
 body {
-  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  width: var(--rt-popup-width);
+  background: var(--rt-ui-bg);
+  color: var(--rt-ui-fg);
+  font-family: var(--rt-font);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-gap);
+  padding: var(--rt-pad-y) var(--rt-pad-x) 20px;
+}
+
+/* Header */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--rt-text-md);
+  font-weight: var(--rt-weight-black);
+}
+
+.icon-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--rt-icon-btn);
+  height: var(--rt-icon-btn);
+  padding: 0;
+  border: var(--rt-border) solid var(--rt-ui-line);
+  border-radius: var(--rt-radius);
+  background: transparent;
+  color: var(--rt-ui-fg);
+  cursor: pointer;
+}
+
+/* Bunny */
+
+.bunny {
+  display: block;
+  width: var(--rt-bunny-size);
+  height: var(--rt-bunny-size);
+  margin: 4px auto 0;
+}
+
+.bunny[data-phase="idle"],
+.bunny[data-phase="error"] {
+  height: 85px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Reading time */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.time {
+  font-size: var(--rt-text-hero);
+  font-weight: var(--rt-weight-black);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.muted {
+  color: var(--rt-ui-muted);
+}
+
+.body {
+  font-size: var(--rt-text-sm);
+  line-height: 1.5;
+}
+
+/* Progress */
+
+.progress-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--rt-ui-track);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--rt-main);
+}
+
+.progress-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Buttons */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--rt-control-h);
+  padding: 0 14px;
+  border-radius: var(--rt-radius);
+  font: inherit;
+  font-size: var(--rt-text-md);
+  font-weight: var(--rt-weight-black);
+  cursor: pointer;
+}
+
+.btn-primary {
+  border: var(--rt-border) solid var(--rt-ink);
+  background: var(--rt-main);
+  color: var(--rt-on-main);
 }
