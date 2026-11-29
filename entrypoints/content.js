@@ -2,6 +2,7 @@ import { defineContentScript } from 'wxt/utils/define-content-script';
 import { browser } from 'wxt/browser';
 import { isProbablyReaderable, Readability } from '@mozilla/readability';
 import { countWords } from '../utils/words.js';
+import { computeProgress } from '../utils/progress.js';
 import { GET_STATS, PAGE_STATS, RECOUNT } from '../utils/messages.js';
 
 function readArticle() {
@@ -12,6 +13,20 @@ function readArticle() {
 
   const words = countWords(article.textContent, document.documentElement.lang);
   return { readable: words > 0, words };
+}
+
+function measureProgress() {
+  const articles = document.querySelectorAll('article');
+  let top = 0;
+  let height = document.documentElement.scrollHeight;
+
+  if (articles.length === 1) {
+    const rect = articles[0].getBoundingClientRect();
+    top = rect.top + window.scrollY;
+    height = rect.height;
+  }
+
+  return computeProgress({ scrollY: window.scrollY, viewportHeight: window.innerHeight, top, height });
 }
 
 function sendToBackground(article) {
@@ -30,7 +45,7 @@ export default defineContentScript({
         sendToBackground(article);
       }
       if (message.type === GET_STATS || message.type === RECOUNT) {
-        sendResponse({ ...article, progress: 0 });
+        sendResponse({ ...article, progress: measureProgress() });
       }
     });
   },
