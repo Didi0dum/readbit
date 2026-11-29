@@ -3,19 +3,10 @@ import { getBunnyPhase } from '../../utils/phase.js';
 import { GET_STATS, PAGE_STATS } from '../../utils/messages.js';
 import { loadSettings } from '../../utils/settings.js';
 import { formatReadingTime, formatWordsLine, formatProgress } from '../../utils/format.js';
+import { showBunny } from './bunny.js';
 import { setupSettings, showWpm } from './settings.js';
 import { setupCalibration, resetCalibration } from './calibration.js';
 
-const BUNNY_ALT = {
-  idle: 'Bunny dozing — no text on the page',
-  start: 'Bunny opening the book',
-  read: 'Bunny reading behind the book',
-  end: 'Bunny almost done — ears perked up',
-  done: 'Bunny finished the book, happy',
-  error: 'Bunny confused — page cannot be read',
-};
-
-const bunny = document.getElementById('bunny');
 const reading = document.getElementById('reading');
 const time = document.getElementById('time');
 const wordsLine = document.getElementById('words');
@@ -28,13 +19,6 @@ const cantRead = document.getElementById('cant-read');
 
 let currentTabId = null;
 let currentStats = null;
-
-function showBunny(phase) {
-  bunny.src = `/bunny/${phase}.svg`;
-  bunny.alt = BUNNY_ALT[phase];
-  bunny.dataset.phase = phase;
-  bunny.hidden = false;
-}
 
 function showReading(stats, wpm) {
   const minutes = stats.words / wpm;
