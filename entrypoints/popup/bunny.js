@@ -1,4 +1,4 @@
-import { pickReadingAlternate, BLINK } from '../../utils/bunny.js';
+import { pickReadingSwap, BLINK } from '../../utils/bunny.js';
 
 const BUNNY_ALT = {
   idle: 'Bunny dozing — no text on the page',
@@ -9,26 +9,26 @@ const BUNNY_ALT = {
   error: 'Bunny confused — page cannot be read',
 };
 
-const BLINK_MS = 150;
+const BLINK_MS = 180;
 
 const bunny = document.getElementById('bunny');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let shownPhase = null;
 let swapTimer = null;
 
-function randomInterval() {
-  return 6000 + Math.random() * 3000;
+function randomBetween(min, max) {
+  return min + Math.random() * (max - min);
 }
 
 function showReadingBase() {
   bunny.src = '/bunny/read.svg';
-  swapTimer = setTimeout(showReadingAlternate, randomInterval());
+  swapTimer = setTimeout(showReadingSwap, randomBetween(1500, 3000));
 }
 
-function showReadingAlternate() {
-  const name = pickReadingAlternate(Math.random(), Math.random());
+function showReadingSwap() {
+  const name = pickReadingSwap(Math.random(), Math.random());
   bunny.src = `/bunny/reading/${name}.svg`;
-  swapTimer = setTimeout(showReadingBase, name === BLINK ? BLINK_MS : randomInterval());
+  swapTimer = setTimeout(showReadingBase, name === BLINK ? BLINK_MS : randomBetween(1500, 2500));
 }
 
 export function showBunny(phase) {
