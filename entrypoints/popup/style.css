@@ -1,0 +1,10 @@
+/* Nunito from npm: Vite copies the font files into the build, so the popup
+   never loads anything from the network. Latin only — the UI is English. */
+@import '@fontsource/nunito/latin-400.css';
+@import '@fontsource/nunito/latin-700.css';
+@import '@fontsource/nunito/latin-800.css';
+@import '@fontsource/nunito/latin-900.css';
+
+body {
+  font-family: 'Nunito', sans-serif;
+}
