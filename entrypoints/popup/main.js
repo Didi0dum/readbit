@@ -1,5 +1,6 @@
 import { browser } from 'wxt/browser';
 import { getBunnyPhase } from '../../utils/phase.js';
+import { isDozing } from '../../utils/bunny.js';
 import { GET_STATS, PAGE_STATS } from '../../utils/messages.js';
 import { loadSettings } from '../../utils/settings.js';
 import { formatReadingTime, formatWordsLine, formatProgress } from '../../utils/format.js';
@@ -32,7 +33,7 @@ function showReading(stats, wpm) {
 
 async function render(stats) {
   const phase = getBunnyPhase(stats);
-  showBunny(phase);
+  showBunny(phase, stats !== null && isDozing(stats.msSinceScroll));
   if (stats?.readable) {
     const { wpm } = await loadSettings();
     showReading(stats, wpm);
@@ -63,7 +64,12 @@ async function update() {
 
 function onPageStats(message, sender) {
   if (message.type !== PAGE_STATS || sender.tab?.id !== currentTabId) return;
-  currentStats = { readable: message.readable, words: message.words, progress: message.progress };
+  currentStats = {
+    readable: message.readable,
+    words: message.words,
+    progress: message.progress,
+    msSinceScroll: message.msSinceScroll,
+  };
   render(currentStats);
 }
 

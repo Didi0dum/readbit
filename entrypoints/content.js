@@ -12,6 +12,7 @@ let furthestProgress = 0;
 let countedUrl = '';
 let countedTextLength = 0;
 let scrollTimer = null;
+let lastScrollAt = Date.now();
 
 function parseArticle() {
   if (!isProbablyReaderable(document)) return null;
@@ -63,7 +64,7 @@ function count() {
 }
 
 function currentStats() {
-  return { ...article, progress: Math.round(furthestProgress) };
+  return { ...article, progress: Math.round(furthestProgress), msSinceScroll: Date.now() - lastScrollAt };
 }
 
 function refresh() {
@@ -81,6 +82,7 @@ function refresh() {
 }
 
 function onScroll() {
+  lastScrollAt = Date.now();
   clearTimeout(scrollTimer);
   scrollTimer = setTimeout(refresh, 300);
 }
