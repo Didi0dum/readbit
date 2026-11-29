@@ -1,4 +1,5 @@
 import { getBunnyPhase } from '../../utils/phase.js';
+import { setupSettings } from './settings.js';
 
 const BUNNY_ALT = {
   idle: 'Bunny dozing — no text on the page',
@@ -44,4 +45,15 @@ function getMockStats() {
   return { readable: true, words: 1840, progress };
 }
 
+function showScreen(id) {
+  for (const screen of document.querySelectorAll('.screen')) {
+    screen.hidden = screen.id !== id;
+  }
+}
+
+for (const button of document.querySelectorAll('[data-show]')) {
+  button.addEventListener('click', () => showScreen(button.dataset.show));
+}
+
 render(getMockStats());
+setupSettings();
