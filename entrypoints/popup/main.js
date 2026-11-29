@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { getBunnyPhase } from '../../utils/phase.js';
-import { GET_STATS, RECOUNT } from '../../utils/messages.js';
+import { GET_STATS, PAGE_STATS } from '../../utils/messages.js';
 import { loadSettings } from '../../utils/settings.js';
 import { formatReadingTime, formatWordsLine, formatProgress } from '../../utils/format.js';
 import { setupSettings, showWpm } from './settings.js';
@@ -25,8 +25,8 @@ const progressLabel = document.getElementById('progress-label');
 const progressGroup = document.getElementById('progress-group');
 const noText = document.getElementById('no-text');
 const cantRead = document.getElementById('cant-read');
-const countAgain = document.getElementById('count-again');
 
+let currentTabId = null;
 let currentStats = null;
 
 function showBunny(phase) {
@@ -59,22 +59,28 @@ async function render(stats) {
   progressGroup.hidden = !hasArticle;
   noText.hidden = phase !== 'idle';
   cantRead.hidden = phase !== 'error';
-  countAgain.hidden = phase === 'error';
 }
 
-async function getStats(type) {
+async function getStats() {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  currentTabId = tab.id;
   try {
-    const stats = await browser.tabs.sendMessage(tab.id, { type });
+    const stats = await browser.tabs.sendMessage(tab.id, { type: GET_STATS });
     return stats ?? null;
   } catch {
     return null;
   }
 }
 
-async function update(type) {
-  currentStats = await getStats(type);
+async function update() {
+  currentStats = await getStats();
   await render(currentStats);
+}
+
+function onPageStats(message, sender) {
+  if (message.type !== PAGE_STATS || sender.tab?.id !== currentTabId) return;
+  currentStats = { readable: message.readable, words: message.words, progress: message.progress };
+  render(currentStats);
 }
 
 function showScreen(id) {
@@ -97,5 +103,5 @@ setupCalibration({
   },
 });
 
-countAgain.addEventListener('click', () => update(RECOUNT));
-update(GET_STATS);
+browser.runtime.onMessage.addListener(onPageStats);
+update();

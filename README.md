@@ -22,9 +22,10 @@ little bunny keeps you company and shows how far along you are.
   behind Firefox Reader View.
 - **Your own reading speed.** Set it in words per minute, or measure it: read
   a short passage from *The Little Prince* and Readbit works it out.
-- **Progress.** How much you've read and how many minutes are left. The
-  bunny opens the book, reads, perks its ears up near the end and hugs the
-  book when you're done.
+- **Progress.** How much you've read and how many minutes are left, updated
+  as you scroll. Scrolling back up to re-read something doesn't take your
+  progress away. The bunny opens the book, reads, perks its ears up near the
+  end and hugs the book when you're done.
 - **Time on the icon.** `8m`, `1h5m`… on the toolbar button, for every tab
   (can be turned off).
 - **Any language.** Words are counted with the browser's built-in
@@ -76,8 +77,9 @@ or title of your tabs.
 - Browser pages (`chrome://`, `about:`), extension stores, the PDF viewer and
   local files can't be read — browsers don't allow extensions there.
 - Tabs that were open before Readbit was installed or updated need a reload.
-- Sites that change content without reloading the page (single-page apps)
-  keep the old numbers until you press **Count again**.
+- Readbit counts again when the page's address or amount of text changes
+  (checked after you scroll and when you open the popup). A page that swaps
+  its text for another of exactly the same length isn't noticed.
 - Progress is measured against the page's `<article>` if it has exactly one;
   otherwise against the whole page, so long comment sections can make it lag.
 - For Chinese, Japanese and similar languages the estimate is rough — reading
