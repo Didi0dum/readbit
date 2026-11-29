@@ -80,8 +80,10 @@ or title of your tabs.
 - Readbit counts again when the page's address or amount of text changes
   (checked after you scroll and when you open the popup). A page that swaps
   its text for another of exactly the same length isn't noticed.
-- Progress is measured against the page's `<article>` if it has exactly one;
-  otherwise against the whole page, so long comment sections can make it lag.
+- Progress runs from the first to the last paragraph of the text Readability
+  found. Content after the last paragraph, quote or code block (tables,
+  lists) doesn't count. If no paragraph can be matched, the whole page is
+  used.
 - For Chinese, Japanese and similar languages the estimate is rough — reading
   speed there is usually measured in characters, not words.
 

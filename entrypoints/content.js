@@ -6,32 +6,44 @@ import { computeProgress } from '../utils/progress.js';
 import { GET_STATS, PAGE_STATS } from '../utils/messages.js';
 
 let article = { readable: false, words: 0 };
+let firstBlock = null;
+let lastBlock = null;
 let furthestProgress = 0;
 let countedUrl = '';
 let countedTextLength = 0;
 let scrollTimer = null;
 
-function readArticle() {
-  if (!isProbablyReaderable(document)) return { readable: false, words: 0 };
+function parseArticle() {
+  if (!isProbablyReaderable(document)) return null;
+  return new Readability(document.cloneNode(true)).parse();
+}
 
-  const parsed = new Readability(document.cloneNode(true)).parse();
-  if (!parsed) return { readable: false, words: 0 };
+function normalize(text) {
+  return text.replace(/\s+/g, ' ').trim();
+}
 
-  const words = countWords(parsed.textContent, document.documentElement.lang);
-  return { readable: words > 0, words };
+const TEXT_BLOCKS = 'p, pre, blockquote';
+
+function findTextBlocks(articleHtml) {
+  const extracted = new DOMParser().parseFromString(articleHtml, 'text/html');
+  const texts = new Set([...extracted.querySelectorAll(TEXT_BLOCKS)].map((block) => normalize(block.textContent)));
+  texts.delete('');
+
+  const matching = [...document.querySelectorAll(TEXT_BLOCKS)].filter((block) => texts.has(normalize(block.textContent)));
+  return [matching[0] ?? null, matching.at(-1) ?? null];
+}
+
+function textBox() {
+  if (firstBlock?.isConnected && lastBlock?.isConnected) {
+    const top = firstBlock.getBoundingClientRect().top + window.scrollY;
+    const bottom = lastBlock.getBoundingClientRect().bottom + window.scrollY;
+    if (bottom > top) return { top, height: bottom - top };
+  }
+  return { top: 0, height: document.documentElement.scrollHeight };
 }
 
 function measureProgress() {
-  const articles = document.querySelectorAll('article');
-  let top = 0;
-  let height = document.documentElement.scrollHeight;
-
-  if (articles.length === 1) {
-    const rect = articles[0].getBoundingClientRect();
-    top = rect.top + window.scrollY;
-    height = rect.height;
-  }
-
+  const { top, height } = textBox();
   return computeProgress({ scrollY: window.scrollY, viewportHeight: window.innerHeight, top, height });
 }
 
@@ -43,7 +55,11 @@ function count() {
   if (location.href !== countedUrl) furthestProgress = 0;
   countedUrl = location.href;
   countedTextLength = document.documentElement.textContent.length;
-  article = readArticle();
+
+  const parsed = parseArticle();
+  const words = parsed ? countWords(parsed.textContent, document.documentElement.lang) : 0;
+  article = { readable: words > 0, words };
+  [firstBlock, lastBlock] = parsed ? findTextBlocks(parsed.content) : [null, null];
 }
 
 function currentStats() {
