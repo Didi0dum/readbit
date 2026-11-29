@@ -15,6 +15,20 @@ export function formatProgress(progress, minutesLeft) {
   return `${percent} · ~${Math.round(minutesLeft)} min left`;
 }
 
+export function formatBadge(minutes) {
+  if (minutes < 0.5) return '<1m';
+
+  const total = Math.round(minutes);
+  if (total < 60) return `${total}m`;
+
+  const hours = Math.floor(total / 60);
+  const rest = total % 60;
+  if (rest === 0) return `${hours}h`;
+
+  const text = rest < 10 ? `${hours}h${rest}m` : `${hours}h${rest}`;
+  return text.length <= 4 ? text : `${Math.round(total / 60)}h`;
+}
+
 export function formatTimer(ms) {
   const tenths = Math.floor(ms / 100);
   const minutes = Math.floor(tenths / 600);

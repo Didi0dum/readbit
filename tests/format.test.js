@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatTimer, formatReadingTime, formatWordsLine, formatProgress } from '../utils/format.js';
+import { formatTimer, formatReadingTime, formatWordsLine, formatProgress, formatBadge } from '../utils/format.js';
 
 test('timer shows minutes, seconds and tenths', () => {
   assert.equal(formatTimer(0), '0:00.0');
@@ -26,4 +26,23 @@ test('progress line drops the minutes left near the end', () => {
   assert.equal(formatProgress(40, 4.8), '40% read · ~5 min left');
   assert.equal(formatProgress(99.6, 0.1), '100% read');
   assert.equal(formatProgress(0, 8), '0% read · ~8 min left');
+});
+
+test('badge fits in four characters', () => {
+  const cases = [
+    [0.2, '<1m'],
+    [8, '8m'],
+    [25, '25m'],
+    [59.4, '59m'],
+    [59.6, '1h'],
+    [65, '1h5m'],
+    [85, '1h25'],
+    [120, '2h'],
+    [605, '10h'],
+    [1000, '17h'],
+  ];
+  for (const [minutes, text] of cases) {
+    assert.equal(formatBadge(minutes), text, `${minutes} min`);
+    assert.ok(text.length <= 4);
+  }
 });

@@ -1,3 +1,6 @@
+/** Content script → background, after every count. Payload: `readable`, `words`. */
+export const PAGE_STATS = 'page:stats';
+
 /** Popup → content script. Reply: `{ readable, words, progress }`. */
 export const GET_STATS = 'stats:get';
 
