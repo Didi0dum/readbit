@@ -2,6 +2,9 @@ import { defineConfig } from 'wxt';
 
 export default defineConfig({
   imports: false,
+  vite: () => ({
+    build: { modulePreload: { polyfill: false } },
+  }),
   manifest: ({ browser }) => {
     const manifest = {
       name: 'Readbit',
