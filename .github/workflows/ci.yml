@@ -28,3 +28,4 @@ jobs:
         with:
           name: readbit-${{ github.sha }}
           path: .output/*.zip
+          include-hidden-files: true
