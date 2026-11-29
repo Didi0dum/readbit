@@ -9,3 +9,7 @@ export function parseWpm(text) {
   if (wpm < MIN_WPM || wpm > MAX_WPM) return null;
   return wpm;
 }
+
+export function measureWpm(words, ms) {
+  return Math.round(words / (ms / 60000) / 5) * 5;
+}

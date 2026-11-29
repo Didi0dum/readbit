@@ -1,5 +1,6 @@
 import { getBunnyPhase } from '../../utils/phase.js';
-import { setupSettings } from './settings.js';
+import { setupSettings, showWpm } from './settings.js';
+import { setupCalibration, resetCalibration } from './calibration.js';
 
 const BUNNY_ALT = {
   idle: 'Bunny dozing — no text on the page',
@@ -49,6 +50,7 @@ function showScreen(id) {
   for (const screen of document.querySelectorAll('.screen')) {
     screen.hidden = screen.id !== id;
   }
+  if (id === 'calibration-screen') resetCalibration();
 }
 
 for (const button of document.querySelectorAll('[data-show]')) {
@@ -57,3 +59,9 @@ for (const button of document.querySelectorAll('[data-show]')) {
 
 render(getMockStats());
 setupSettings();
+setupCalibration({
+  onSave(wpm) {
+    showWpm(wpm);
+    showScreen('settings-screen');
+  },
+});
