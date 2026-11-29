@@ -9,7 +9,6 @@ export default defineConfig({
       permissions: ['storage'],
     };
 
-    // Firefox-only key; Chrome warns about it as unrecognized.
     if (browser === 'firefox') {
       manifest.browser_specific_settings = {
         gecko: {
