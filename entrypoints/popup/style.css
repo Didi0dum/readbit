@@ -4,6 +4,10 @@
 @import '@fontsource/nunito/latin-900.css';
 @import './tokens.css';
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   width: var(--rt-popup-width);
@@ -89,6 +93,31 @@ body {
 .body {
   font-size: var(--rt-text-sm);
   line-height: 1.5;
+}
+
+/* Messages */
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--rt-weight-black);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.message p,
+.message ul {
+  margin: 0;
+}
+
+.message ul {
+  padding-left: 20px;
 }
 
 /* Progress */

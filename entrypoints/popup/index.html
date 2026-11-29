@@ -24,12 +24,28 @@
 
       <img class="bunny" id="bunny" src="/bunny/read.svg" data-phase="read" alt="Bunny reading behind the book" />
 
-      <div class="hero">
+      <div class="hero" id="reading">
         <div class="time" id="time">≈ 8 min</div>
         <div class="body muted" id="words">1,840 words · at 230 wpm</div>
       </div>
 
-      <div class="progress-group">
+      <div class="message" id="no-text" hidden>
+        <h1 class="message-title">No text to read here</h1>
+      </div>
+
+      <div class="message" id="cant-read" hidden>
+        <h1 class="message-title">This page can’t be read</h1>
+        <div class="body muted">
+          <p>This might be because:</p>
+          <ul>
+            <li>it’s a browser page or an add-on store — extensions aren’t allowed there;</li>
+            <li>it’s a PDF or a local file;</li>
+            <li>the page was open before Readbit was installed or updated — reload it.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="progress-group" id="progress-group">
         <div class="progress" id="progress" role="progressbar" aria-label="Read so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
           <div class="progress-fill" id="progress-fill" style="width: 40%"></div>
         </div>

@@ -9,9 +9,12 @@ const BUNNY_ALT = {
   error: 'Bunny confused — page cannot be read',
 };
 
-const MOCK_STATS = { readable: true, words: 1840, progress: 40 };
-
 const bunny = document.getElementById('bunny');
+const reading = document.getElementById('reading');
+const progressGroup = document.getElementById('progress-group');
+const noText = document.getElementById('no-text');
+const cantRead = document.getElementById('cant-read');
+const countAgain = document.getElementById('count-again');
 
 function showBunny(phase) {
   bunny.src = `/bunny/${phase}.svg`;
@@ -19,8 +22,26 @@ function showBunny(phase) {
   bunny.dataset.phase = phase;
 }
 
-let phase = getBunnyPhase(MOCK_STATS);
-if (import.meta.env.DEV) {
-  phase = new URLSearchParams(location.search).get('phase') ?? phase;
+function render(stats) {
+  const phase = getBunnyPhase(stats);
+  showBunny(phase);
+
+  const hasArticle = phase !== 'idle' && phase !== 'error';
+  reading.hidden = !hasArticle;
+  progressGroup.hidden = !hasArticle;
+  noText.hidden = phase !== 'idle';
+  cantRead.hidden = phase !== 'error';
+  countAgain.hidden = phase === 'error';
 }
-showBunny(phase);
+
+function getMockStats() {
+  const params = new URLSearchParams(location.search);
+  if (import.meta.env.DEV && params.get('mock') === 'error') return null;
+  if (import.meta.env.DEV && params.get('mock') === 'idle') {
+    return { readable: false, words: 0, progress: 0 };
+  }
+  const progress = import.meta.env.DEV ? Number(params.get('progress') ?? 40) : 40;
+  return { readable: true, words: 1840, progress };
+}
+
+render(getMockStats());
