@@ -22,11 +22,11 @@
         </button>
       </div>
 
-      <img class="bunny" id="bunny" src="/bunny/read.svg" data-phase="read" alt="Bunny reading behind the book" />
+      <img class="bunny" id="bunny" alt="" hidden />
 
-      <div class="hero" id="reading">
-        <div class="time" id="time">≈ 8 min</div>
-        <div class="body muted" id="words">1,840 words · at 230 wpm</div>
+      <div class="hero" id="reading" hidden>
+        <div class="time" id="time"></div>
+        <div class="body muted" id="words"></div>
       </div>
 
       <div class="message" id="no-text" hidden>
@@ -45,14 +45,14 @@
         </div>
       </div>
 
-      <div class="progress-group" id="progress-group">
-        <div class="progress" id="progress" role="progressbar" aria-label="Read so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
-          <div class="progress-fill" id="progress-fill" style="width: 40%"></div>
+      <div class="progress-group" id="progress-group" hidden>
+        <div class="progress" id="progress" role="progressbar" aria-label="Read so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
         </div>
-        <div class="progress-label" id="progress-label">40% read · ~5 min left</div>
+        <div class="progress-label" id="progress-label"></div>
       </div>
 
-      <button class="btn btn-primary" type="button" id="count-again">
+      <button class="btn btn-primary" type="button" id="count-again" hidden>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" />
         </svg>
