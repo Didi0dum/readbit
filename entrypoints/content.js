@@ -27,8 +27,9 @@ const TEXT_BLOCKS = 'p, pre, blockquote';
 
 function findTextBlocks(articleHtml) {
   const extracted = new DOMParser().parseFromString(articleHtml, 'text/html');
-  const texts = new Set([...extracted.querySelectorAll(TEXT_BLOCKS)].map((block) => normalize(block.textContent)));
-  texts.delete('');
+  const texts = new Set(
+    [...extracted.querySelectorAll(TEXT_BLOCKS)].map((block) => normalize(block.textContent)).filter(Boolean),
+  );
 
   const matching = [...document.querySelectorAll(TEXT_BLOCKS)].filter((block) => texts.has(normalize(block.textContent)));
   return [matching[0] ?? null, matching.at(-1) ?? null];
@@ -73,10 +74,7 @@ function refresh() {
   furthestProgress = Math.max(furthestProgress, measureProgress());
 
   const stats = currentStats();
-  const changed =
-    stats.readable !== before.readable ||
-    stats.words !== before.words ||
-    stats.progress !== before.progress;
+  const changed = ['readable', 'words', 'progress'].some((key) => stats[key] !== before[key]);
   if (changed) browser.runtime.sendMessage({ type: PAGE_STATS, ...stats });
   return stats;
 }

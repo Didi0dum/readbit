@@ -74,16 +74,16 @@ function onPageStats(message, sender) {
 }
 
 function showScreen(id) {
-  for (const screen of document.querySelectorAll('.screen')) {
+  document.querySelectorAll('.screen').forEach((screen) => {
     screen.hidden = screen.id !== id;
-  }
+  });
   if (id === 'main-screen') render(currentStats);
   if (id === 'calibration-screen') resetCalibration();
 }
 
-for (const button of document.querySelectorAll('[data-show]')) {
+document.querySelectorAll('[data-show]').forEach((button) => {
   button.addEventListener('click', () => showScreen(button.dataset.show));
-}
+});
 
 setupSettings();
 setupCalibration({

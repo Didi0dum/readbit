@@ -7,9 +7,5 @@ function createSegmenter(lang) {
 }
 
 export function countWords(text, lang) {
-  let count = 0;
-  for (const segment of createSegmenter(lang).segment(text)) {
-    if (segment.isWordLike) count += 1;
-  }
-  return count;
+  return [...createSegmenter(lang).segment(text)].filter((segment) => segment.isWordLike).length;
 }

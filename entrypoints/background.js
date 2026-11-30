@@ -26,14 +26,10 @@ async function savePageStats(tabId, message) {
 
 async function updateAllBadges() {
   const stored = await browser.storage.session.get(null);
-  for (const [key, page] of Object.entries(stored)) {
-    if (!key.startsWith('tab:')) continue;
-    try {
-      await updateBadge(Number(key.slice(4)), page);
-    } catch {
-      await browser.storage.session.remove(key);
-    }
-  }
+  const updates = Object.entries(stored)
+    .filter(([key]) => key.startsWith('tab:'))
+    .map(([key, page]) => updateBadge(Number(key.slice(4)), page).catch(() => browser.storage.session.remove(key)));
+  await Promise.all(updates);
 }
 
 async function refreshFromTab(tabId) {
