@@ -16,6 +16,7 @@ export default defineConfig({
       manifest.browser_specific_settings = {
         gecko: {
           id: 'readbit@didi0dum',
+          strict_min_version: '140.0',
           data_collection_permissions: { required: ['none'] },
         },
       };
