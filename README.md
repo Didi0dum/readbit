@@ -20,12 +20,11 @@
 
 ## What it does
 
-- **Reading time at a glance.** Finds the main text of the page, counts the words and turns them into minutes using your own reading speed.
-- **Knows where you are.** Follows how far you've scrolled and shows what's left: `40% read · ~5 min left`. Scrolling back up to re-read something doesn't take your progress away.
-- **On the toolbar.** Optionally shows the time as a badge on the icon, like `8m`, so you don't even have to open it.
-- **Measures you, not an average.** Read a short passage from *The Little Prince* and Readbit works out your real words per minute.
-- **Any language.** Words are counted with the browser's built-in `Intl.Segmenter`, which also handles languages without spaces.
-- **Sends nothing anywhere.** No network requests, no analytics, no remote code or fonts.
+- **Reading time at a glance.** Finds the article, counts the words and turns them into minutes at your reading speed.
+- **Knows where you are.** `40% read · ~5 min left`, updated as you scroll.
+- **On the toolbar.** Shows the time on the icon, like `8m`, if you want it to.
+- **Measures you, not an average.** Read a short bit of *The Little Prince* and it works out your words per minute.
+- **Keeps it to itself.** No network requests, no analytics. The page never leaves your browser.
 
 <p align="center">
   <img src="docs/screenshot-light.png" alt="Readbit popup, light theme" width="280">
@@ -35,7 +34,7 @@
 
 ## Meet the bunny
 
-The bunny reads along with you, and its pose shows what's going on. While it reads, it blinks, glances around and now and then dozes off over the book.
+The bunny reads along with you. It blinks, looks around, and if you stop scrolling for a while, it dozes off.
 
 <p align="center">
   <img src="docs/phases.svg" alt="Bunny phases: idle, starting, reading, almost done, done, can't read" width="100%">
@@ -43,77 +42,37 @@ The bunny reads along with you, and its pose shows what's going on. While it rea
 
 ## Install
 
-Download the latest files from [Releases](../../releases/latest).
+Grab the zips from the [latest release](../../releases/latest).
 
-**Chrome**
-
-1. Download `readbit-x.y.z-chrome.zip` and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the unzipped folder.
-
-**Firefox**
-
-1. Download `readbit-x.y.z-firefox.zip`.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Click **Load Temporary Add-on…** and pick the zip. Temporary add-ons are removed when Firefox closes.
+- **Chrome:** unzip `readbit-x.y.z-chrome.zip`, open `chrome://extensions`, turn on **Developer mode** and click **Load unpacked**.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick `readbit-x.y.z-firefox.zip`.
 
 **From source**
 
 ```bash
 npm ci
-npm run dev            # opens Chrome with the extension loaded
-npm run dev:firefox    # same in Firefox
-npm run build          # production build in .output/
-npm test               # unit tests
+npm run build           # Chrome  → .output/chrome-mv3
+npm run build:firefox   # Firefox → .output/firefox-mv2
+npm test
 ```
-
-Requires Node (version in `.node-version`) and npm.
 
 ## How it works
 
 | Step | What happens |
 |---|---|
-| Find the text | [Readability](https://github.com/mozilla/readability), the engine behind Firefox Reader View, picks out the article and skips menus, ads, comments and footers. |
-| Count | `Intl.Segmenter` splits the text into words using the page's language; only real words count, not spaces or punctuation. |
-| Time | `words ÷ your wpm`, rounded to the nearest minute. |
-| Progress | How far you've scrolled from the article's first paragraph to its last, not through the whole page. The furthest point you reached is kept. |
-| Keeping up | After you stop scrolling and when you open the popup, Readbit checks whether the page's address or text changed and counts again if it did. |
+| Find the text | [Readability](https://github.com/mozilla/readability), the engine behind Firefox Reader View, skips menus, ads and comments. |
+| Count | `Intl.Segmenter` splits the text into words in the page's language, so it works without spaces too. |
+| Time | `words ÷ your wpm`. |
+| Progress | From the article's first paragraph to its last. Scrolling back up doesn't undo it. |
 
-Pages the browser doesn't let extensions read, like `chrome://` pages and extension stores, show a friendly "can't read this page" state instead of a wrong number.
+It only needs `storage` (for your settings) and access to pages (to read them). No `tabs`, so it can't see your tab titles or addresses.
 
-## Settings
+## Good to know
 
-| Setting | Default | Notes |
-|---|---|---|
-| Reading speed | 230 wpm | Whole number from 50 to 1000, or measure it. |
-| Show time on the icon | On | Badge with up to 4 characters: `8m`, `25m`, `1h5m`. |
+- Browser pages, extension stores and PDFs are off-limits to extensions.
+- Tabs opened before installing need a reload.
+- For Chinese or Japanese the estimate is rough: reading speed there is usually counted in characters.
 
-## Permissions and privacy
+## License
 
-| Permission | Why |
-|---|---|
-| `storage` | Saves your reading speed and the "show time on the icon" setting. |
-| Runs on all sites | Readbit has to read the page to count its words and see how far you've scrolled. The time on the icon must be ready before you click, so this can't wait for a click. |
-
-Page text is read in your browser and never leaves it. Readbit does **not** ask for the `tabs` permission, so it can't see the address or title of your tabs.
-
-## Limitations
-
-- Browser pages, extension stores, the PDF viewer and local files can't be read — browsers don't allow extensions there.
-- Tabs that were open before Readbit was installed or updated need a reload.
-- Tables and lists after the article's last paragraph don't count towards progress.
-- A page that swaps its text for another of exactly the same length isn't noticed.
-- For Chinese, Japanese and similar languages the estimate is rough — reading speed there is usually measured in characters.
-
-## Built with
-
-[WXT](https://wxt.dev) · plain JavaScript, HTML and CSS · [Mozilla Readability](https://github.com/mozilla/readability) · [Nunito](https://github.com/googlefonts/nunito)
-
-## License and credits
-
-Readbit is released under the [MIT License](LICENSE).
-
-- Mozilla Readability — Apache License 2.0 ([licence](public/licenses/readability-LICENSE.md)).
-- Nunito — SIL Open Font License 1.1 ([licence](public/licenses/nunito-OFL.txt)).
-- The calibration text is our own English translation of a passage from *Le Petit Prince* by Antoine de Saint-Exupéry (1943).
-- Bunny, icon and design by Didi.
+[MIT](LICENSE). Uses [Readability](public/licenses/readability-LICENSE.md) (Apache 2.0) and [Nunito](public/licenses/nunito-OFL.txt) (OFL). The calibration text is our own translation from *Le Petit Prince* by Antoine de Saint-Exupéry. Bunny and design by Didi.
