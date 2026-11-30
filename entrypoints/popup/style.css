@@ -76,6 +76,19 @@ body {
   width: var(--rt-bunny-size);
   height: var(--rt-bunny-size);
   margin: 4px auto 0;
+  animation: bunny-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes bunny-breathe {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bunny {
+    animation: none;
+  }
 }
 
 .bunny[data-phase="idle"],
