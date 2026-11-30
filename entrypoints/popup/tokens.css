@@ -5,7 +5,7 @@
   --rt-main: #D98BA3;
   --rt-accent: #F2B880;
 
-  /* UI colours — light theme */
+  /* UI colours, light theme */
   --rt-ui-bg: var(--rt-paper);
   --rt-ui-fg: var(--rt-ink);
   --rt-ui-muted: rgba(46, 36, 51, 0.72);

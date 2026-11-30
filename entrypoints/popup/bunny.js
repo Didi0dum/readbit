@@ -1,12 +1,12 @@
 import { pickReadingSwap, BLINK, DOZING } from '../../utils/bunny.js';
 
 const BUNNY_ALT = {
-  idle: 'Bunny dozing — no text on the page',
+  idle: 'Bunny dozing, no text on the page',
   start: 'Bunny opening the book',
   read: 'Bunny reading behind the book',
-  end: 'Bunny almost done — ears perked up',
+  end: 'Bunny almost done, ears perked up',
   done: 'Bunny finished the book, happy',
-  error: 'Bunny confused — page cannot be read',
+  error: 'Bunny confused, page cannot be read',
   dozing: 'Bunny dozing off over the book',
 };
 

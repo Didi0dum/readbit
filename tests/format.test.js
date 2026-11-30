@@ -18,14 +18,14 @@ test('reading time', () => {
 });
 
 test('words line uses thousands separators', () => {
-  assert.equal(formatWordsLine(1840, 230), '1,840 words · at 230 wpm');
-  assert.equal(formatWordsLine(12, 230), '12 words · at 230 wpm');
+  assert.equal(formatWordsLine(1840, 230), '1,840 words at 230 wpm');
+  assert.equal(formatWordsLine(12, 230), '12 words at 230 wpm');
 });
 
 test('progress line drops the minutes left near the end', () => {
-  assert.equal(formatProgress(40, 4.8), '40% read · ~5 min left');
+  assert.equal(formatProgress(40, 4.8), '40% read, ~5 min left');
   assert.equal(formatProgress(99.6, 0.1), '100% read');
-  assert.equal(formatProgress(0, 8), '0% read · ~8 min left');
+  assert.equal(formatProgress(0, 8), '0% read, ~8 min left');
 });
 
 test('badge fits in four characters', () => {

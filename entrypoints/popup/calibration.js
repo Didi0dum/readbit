@@ -65,7 +65,7 @@ async function finish() {
 
   if (wpm > MAX_WPM || wpm < MIN_WPM) {
     measuredWpm = null;
-    resultTitle.textContent = wpm > MAX_WPM ? 'That was too fast — try again' : 'That was too slow — try again';
+    resultTitle.textContent = wpm > MAX_WPM ? 'That was too fast, try again.' : 'That was too slow, try again.';
     saveButton.hidden = true;
   } else {
     measuredWpm = wpm;

@@ -6,13 +6,13 @@ export function formatReadingTime(minutes) {
 }
 
 export function formatWordsLine(words, wpm) {
-  return `${numberFormat.format(words)} words · at ${wpm} wpm`;
+  return `${numberFormat.format(words)} words at ${wpm} wpm`;
 }
 
 export function formatProgress(progress, minutesLeft) {
   const percent = `${Math.round(progress)}% read`;
   if (minutesLeft < 0.5) return percent;
-  return `${percent} · ~${Math.round(minutesLeft)} min left`;
+  return `${percent}, ~${Math.round(minutesLeft)} min left`;
 }
 
 export function formatBadge(minutes) {

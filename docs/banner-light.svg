@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img">
-<title>Readbit — know how long a page takes to read</title>
+<title>Readbit: know how long a page takes to read</title>
 <style>
 .rt-k{fill:var(--rt-ink,#2E2433)}.rt-p{fill:var(--rt-paper,#FAF3F0)}.rt-m{fill:var(--rt-main,#D98BA3)}.rt-a{fill:var(--rt-accent,#F2B880)}.rt-n{fill:none}
 .rt-sk{stroke:var(--rt-ink,#2E2433)}.rt-sa{stroke:var(--rt-accent,#F2B880)}

@@ -5,7 +5,7 @@ import { countWords } from '../utils/words.js';
 test('counts words, not spaces or punctuation', () => {
   assert.equal(countWords('Hello, world!', 'en'), 2);
   assert.equal(countWords('  one   two\n\nthree  ', 'en'), 3);
-  assert.equal(countWords('— “Quoted” words… — here.', 'en'), 3);
+  assert.equal(countWords('(“Quoted”) words… here!', 'en'), 3);
   assert.equal(countWords('', 'en'), 0);
 });
 
