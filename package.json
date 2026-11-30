@@ -1,6 +1,6 @@
 {
   "name": "readbit",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "How long the article on this page takes to read, at your own speed.",
   "private": true,
   "type": "module",
