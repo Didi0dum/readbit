@@ -1,8 +1,11 @@
 const numberFormat = new Intl.NumberFormat('en');
+const minuteFormat = new Intl.NumberFormat('en', { style: 'unit', unit: 'minute' });
+const percentFormat = new Intl.NumberFormat('en', { style: 'percent' });
+const timerFormat = new Intl.DurationFormat('en', { style: 'digital', hoursDisplay: 'auto', fractionalDigits: 1 });
 
 export function formatReadingTime(minutes) {
-  if (minutes < 0.5) return '< 1 min';
-  return `≈ ${Math.round(minutes)} min`;
+  if (minutes < 0.5) return `< ${minuteFormat.format(1)}`;
+  return `≈ ${minuteFormat.format(Math.round(minutes))}`;
 }
 
 export function formatWordsLine(words, wpm) {
@@ -10,9 +13,9 @@ export function formatWordsLine(words, wpm) {
 }
 
 export function formatProgress(progress, minutesLeft) {
-  const percent = `${Math.round(progress)}% read`;
+  const percent = `${percentFormat.format(progress / 100)} read`;
   if (minutesLeft < 0.5) return percent;
-  return `${percent}, ~${Math.round(minutesLeft)} min left`;
+  return `${percent}, ~${minuteFormat.format(Math.round(minutesLeft))} left`;
 }
 
 export function formatBadge(minutes) {
@@ -30,8 +33,9 @@ export function formatBadge(minutes) {
 }
 
 export function formatTimer(ms) {
-  const tenths = Math.floor(ms / 100);
-  const minutes = Math.floor(tenths / 600);
-  const seconds = Math.floor((tenths % 600) / 10);
-  return `${minutes}:${String(seconds).padStart(2, '0')}.${tenths % 10}`;
+  return timerFormat.format({
+    minutes: Math.floor(ms / 60000),
+    seconds: Math.floor(ms / 1000) % 60,
+    milliseconds: Math.floor(ms % 1000),
+  });
 }

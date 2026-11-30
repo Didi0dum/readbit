@@ -27,7 +27,7 @@ function showReading(stats, wpm) {
   time.textContent = formatReadingTime(minutes);
   wordsLine.textContent = formatWordsLine(stats.words, wpm);
   progressFill.style.width = `${stats.progress}%`;
-  progressBar.setAttribute('aria-valuenow', String(Math.round(stats.progress)));
+  progressBar.ariaValueNow = String(Math.round(stats.progress));
   progressLabel.textContent = formatProgress(stats.progress, minutesLeft);
 }
 
@@ -39,7 +39,7 @@ async function render(stats) {
     showReading(stats, wpm);
   }
 
-  const hasArticle = phase !== 'idle' && phase !== 'error';
+  const hasArticle = !['idle', 'error'].includes(phase);
   reading.hidden = !hasArticle;
   progressGroup.hidden = !hasArticle;
   noText.hidden = phase !== 'idle';
@@ -49,12 +49,8 @@ async function render(stats) {
 async function getStats() {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
   currentTabId = tab.id;
-  try {
-    const stats = await browser.tabs.sendMessage(tab.id, { type: GET_STATS });
-    return stats ?? null;
-  } catch {
-    return null;
-  }
+  const stats = await browser.tabs.sendMessage(tab.id, { type: GET_STATS }).catch(() => null);
+  return stats ?? null;
 }
 
 async function update() {
@@ -62,14 +58,9 @@ async function update() {
   await render(currentStats);
 }
 
-function onPageStats(message, sender) {
-  if (message.type !== PAGE_STATS || sender.tab?.id !== currentTabId) return;
-  currentStats = {
-    readable: message.readable,
-    words: message.words,
-    progress: message.progress,
-    msSinceScroll: message.msSinceScroll,
-  };
+function onPageStats({ type, ...stats }, sender) {
+  if (type !== PAGE_STATS || sender.tab?.id !== currentTabId) return;
+  currentStats = stats;
   render(currentStats);
 }
 

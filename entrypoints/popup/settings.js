@@ -24,7 +24,7 @@ export async function setupSettings() {
 export function showWpm(wpm) {
   lastValidWpm = wpm;
   wpmInput.value = String(wpm);
-  hideWpmError();
+  showWpmError(false);
 }
 
 function onWpmInput() {
@@ -32,38 +32,31 @@ function onWpmInput() {
   if (wpm === null) return;
 
   lastValidWpm = wpm;
-  hideWpmError();
+  showWpmError(false);
   saveSettings({ wpm });
 }
 
 function onWpmChange() {
-  if (parseWpm(wpmInput.value) === null) showWpmError();
+  if (parseWpm(wpmInput.value) === null) showWpmError(true);
 }
 
-function showWpmError() {
+function showWpmError(visible) {
   wpmErrorText.textContent =
     `Enter a whole number from ${MIN_WPM} to ${MAX_WPM}. ` +
     `We’ll keep your last valid value, ${lastValidWpm}.`;
-  wpmField.classList.add('invalid');
-  wpmInput.setAttribute('aria-invalid', 'true');
-  wpmHelp.hidden = true;
-  wpmError.hidden = false;
-}
-
-function hideWpmError() {
-  wpmField.classList.remove('invalid');
-  wpmInput.removeAttribute('aria-invalid');
-  wpmHelp.hidden = false;
-  wpmError.hidden = true;
+  wpmField.classList.toggle('invalid', visible);
+  wpmInput.ariaInvalid = visible ? 'true' : null;
+  wpmHelp.hidden = visible;
+  wpmError.hidden = !visible;
 }
 
 function onBadgeSwitchClick() {
-  const showBadge = badgeSwitch.getAttribute('aria-checked') !== 'true';
+  const showBadge = badgeSwitch.ariaChecked !== 'true';
   showBadgeSwitch(showBadge);
   saveSettings({ showBadge });
 }
 
 function showBadgeSwitch(on) {
-  badgeSwitch.setAttribute('aria-checked', String(on));
+  badgeSwitch.ariaChecked = String(on);
   badgeHelp.textContent = on ? 'e.g. “8m” on the icon' : 'Off';
 }

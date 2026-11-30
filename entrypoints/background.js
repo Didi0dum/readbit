@@ -6,8 +6,10 @@ import { formatBadge } from '../utils/format.js';
 
 const action = browser.action ?? browser.browserAction;
 
+const TAB_PREFIX = 'tab:';
+
 function tabKey(tabId) {
-  return `tab:${tabId}`;
+  return `${TAB_PREFIX}${tabId}`;
 }
 
 async function updateBadge(tabId, page) {
@@ -18,8 +20,8 @@ async function updateBadge(tabId, page) {
   await action.setBadgeText({ tabId, text });
 }
 
-async function savePageStats(tabId, message) {
-  const page = { readable: message.readable, words: message.words };
+async function savePageStats(tabId, { readable, words }) {
+  const page = { readable, words };
   await browser.storage.session.set({ [tabKey(tabId)]: page });
   await updateBadge(tabId, page);
 }
@@ -27,18 +29,14 @@ async function savePageStats(tabId, message) {
 async function updateAllBadges() {
   const stored = await browser.storage.session.get(null);
   const updates = Object.entries(stored)
-    .filter(([key]) => key.startsWith('tab:'))
-    .map(([key, page]) => updateBadge(Number(key.slice(4)), page).catch(() => browser.storage.session.remove(key)));
+    .filter(([key]) => key.startsWith(TAB_PREFIX))
+    .map(([key, page]) => updateBadge(Number(key.slice(TAB_PREFIX.length)), page).catch(() => browser.storage.session.remove(key)));
   await Promise.all(updates);
 }
 
 async function refreshFromTab(tabId) {
-  try {
-    const stats = await browser.tabs.sendMessage(tabId, { type: GET_STATS });
-    await savePageStats(tabId, stats);
-  } catch {
-    return;
-  }
+  const stats = await browser.tabs.sendMessage(tabId, { type: GET_STATS }).catch(() => null);
+  if (stats) await savePageStats(tabId, stats);
 }
 
 async function forgetTab(tabId) {
